@@ -1,4 +1,5 @@
 import axios from "axios";
+import { courses } from "../database";
 
 const axiosWithCredentials = axios.create({ withCredentials: true });
 const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
@@ -9,6 +10,11 @@ const ASSIGNMENTS_API = `${HTTP_SERVER}/api/assignments`;
 
 export const fetchAllCourses = async () => {
   const { data } = await axios.get(COURSES_API);
+  return data;
+};
+
+export const findCourseById = async (courseId: string) => {
+  const { data } = await axios.get(`${COURSES_API}/${courseId}`);
   return data;
 };
 

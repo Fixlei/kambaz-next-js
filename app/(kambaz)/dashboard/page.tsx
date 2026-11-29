@@ -28,16 +28,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     const load = async () => {
-      try {
-        setCourses(
-          showAllCourses
-            ? await client.fetchAllCourses()
-            : await client.findMyCourses(),
-        );
-        setEnrollments(await client.findMyEnrollments());
-      } catch {
-        setCourses([]);
-      }
+      setCourses(await client.fetchAllCourses());
     };
     load();
   }, [currentUser, setCourses, showAllCourses, setEnrollments]);
@@ -45,7 +36,6 @@ export default function Dashboard() {
   const onAddCourse = async () => {
     const newCourse = await client.createCourse(course);
     addCourse(newCourse);
-    if (currentUser) enrollIntoCourse(currentUser._id, newCourse._id);
   };
 
   const onUpdateCourse = async () => {

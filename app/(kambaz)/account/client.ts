@@ -1,4 +1,5 @@
 import axios from "axios";
+import type { User } from "./AccountContext";
 
 const axiosWithCredentials = axios.create({ withCredentials: true });
 const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
@@ -60,5 +61,10 @@ export const findUserById = async (id: string) => {
 
 export const deleteUser = async (userId: string) => {
   const response = await axiosWithCredentials.delete(`${USERS_API}/${userId}`);
+  return response.data;
+};
+
+export const createUser = async (user: Partial<User>) => {
+  const response = await axiosWithCredentials.post(`${USERS_API}`, user);
   return response.data;
 };

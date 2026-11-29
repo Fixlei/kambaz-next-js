@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import PeopleTable from "../../courses/[cid]/people/Table";
 import * as client from "../client";
 import type { User } from "../AccountContext";
+import { FaPlus } from "react-icons/fa";
 
 export default function Users() {
   const [users, setUsers] = useState<User[]>([]);
@@ -33,6 +34,19 @@ export default function Users() {
     }
   };
 
+  const createUser = async () => {
+    const user = await client.createUser({
+      firstName: "New",
+      lastName: `User${users.length + 1}`,
+      username: `newuser${Date.now()}`,
+      password: "password123",
+      email: `email${users.length + 1}@neu.edu`,
+      section: "S101",
+      role: "STUDENT",
+    });
+    setUsers([...users, user]);
+  };
+
   useEffect(() => {
     client.findAllUsers().then(setUsers);
   }, []);
@@ -40,6 +54,14 @@ export default function Users() {
   return (
     <div>
       <h3>Users</h3>
+      <button
+        type="button"
+        onClick={createUser}
+        className="wd-add-people float-end cursor-pointer rounded border-0 bg-red-600 px-3 py-1 text-white"
+      >
+        <FaPlus className="me-1 inline" />
+        Users
+      </button>
       <input
         className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
         placeholder="Search people"
