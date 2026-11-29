@@ -1,0 +1,14 @@
+import "@/app/labs/lab2/tailwind/utilities.css";
+import Connection from "./Connection";
+import Todos from "./Todos";
+
+export default function Lab6() {
+  return (
+    <div>
+      <h2>Lab 6</h2>
+      <Connection />
+      <hr className="my-4" />
+      <Todos />
+    </div>
+  );
+}
