@@ -57,3 +57,8 @@ export const findUserById = async (id: string) => {
   const response = await axiosWithCredentials.get(`${USERS_API}/${id}`);
   return response.data;
 };
+
+export const deleteUser = async (userId: string) => {
+  const response = await axiosWithCredentials.delete(`${USERS_API}/${userId}`);
+  return response.data;
+};
