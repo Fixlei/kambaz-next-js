@@ -1,5 +1,4 @@
 import axios from "axios";
-import { courses } from "../database";
 
 const axiosWithCredentials = axios.create({ withCredentials: true });
 const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
@@ -20,16 +19,13 @@ export const findCourseById = async (courseId: string) => {
 
 export const findMyCourses = async () => {
   const { data } = await axiosWithCredentials.get(
-    `${USERS_API}/courses`,
+    `${USERS_API}/current/courses`,
   );
   return data;
 };
 
 export const createCourse = async (course: unknown) => {
-  const { data } = await axiosWithCredentials.post(
-    `${USERS_API}/courses`,
-    course,
-  );
+  const { data } = await axiosWithCredentials.post(USERS_API, course);
   return data;
 };
 
@@ -44,8 +40,8 @@ export const updateCourse = async (course: { _id: string }) => {
 };
 
 export const findModulesForCourse = async (courseId: string) => {
-  const response = await axios.get(`${COURSES_API}/${courseId}/modules`);
-  return response.data;
+  const { data } = await axios.get(`${COURSES_API}/${courseId}/modules`);
+  return data;
 };
 
 export const deleteModule = async (moduleId: string) => {

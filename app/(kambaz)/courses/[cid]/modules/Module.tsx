@@ -19,8 +19,8 @@ export default function Module({ module }: { module: CourseModule }) {
             onKeyDown={async (e) => {
               if (e.key === "Enter") {
                 const finished = { ...module, editing: false };
-                const saved = await client.updateModule(finished);
-                updateModule(saved);
+                await client.updateModule(finished);
+                updateModule(finished);
               }
             }}
           />
