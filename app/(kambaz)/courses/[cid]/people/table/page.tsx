@@ -11,13 +11,13 @@ export default function PeopleTablePage() {
   const [users, setUsers] = useState<User[]>([]);
 
   const fetchUsers = async () => {
-    const enrolled = await client.findUsersForCourse(cid);
-    setUsers(enrolled);
+    setUsers(await client.findUsersForCourse(cid));
   };
-
   useEffect(() => {
-    client.findUsersForCourse(cid).then(setUsers);
+    const load = async () => {
+      setUsers(await client.findUsersForCourse(cid));
+    };
+    load();
   }, [cid]);
-
   return <PeopleTable users={users} fetchUsers={fetchUsers} />;
 }
