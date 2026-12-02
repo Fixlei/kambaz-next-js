@@ -2,32 +2,23 @@ import Link from "next/link";
 import Image from "next/image";
 import { type Course } from "../store/coursesStore";
 import { useAccountContext } from "../account/AccountContext";
-import { useEnrollmentsStore } from "../store/enrollmentsStore";
 import * as client from "../courses/client";
 
 export default function CourseCard({
   course,
+  enrolledIds,
+  onChange,
   onEdit,
   onDelete,
 }: {
   course: Course;
+  enrolledIds: string[];
+  onChange: () => void;
   onEdit: () => void;
   onDelete: () => void;
 }) {
   const { currentUser } = useAccountContext();
-  const enrollments = useEnrollmentsStore((state) => state.enrollments);
-  const enrollIntoCourse = useEnrollmentsStore(
-    (state) => state.enrollIntoCourse,
-  );
-  const unenrollFromCourse = useEnrollmentsStore(
-    (state) => state.unenrollFromCourse,
-  );
-  const enrolled =
-    !!currentUser &&
-    enrollments.some(
-      (e) => e.user === currentUser._id && e.course === course._id,
-    );
-
+  const enrolled = enrolledIds.includes(course._id);
   return (
     <div className="wd-dashboard-course w-[300px] max-w-full overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm">
       <Link
@@ -84,7 +75,7 @@ export default function CourseCard({
                 onClick={async (event) => {
                   event.preventDefault();
                   await client.unenrollFromCourse(currentUser._id, course._id);
-                  unenrollFromCourse(currentUser._id, course._id);
+                  onChange();
                 }}
               >
                 Unenroll
@@ -96,7 +87,7 @@ export default function CourseCard({
                 onClick={async (event) => {
                   event.preventDefault();
                   await client.enrollIntoCourse(currentUser._id, course._id);
-                  enrollIntoCourse(currentUser._id, course._id);
+                  onChange();
                 }}
               >
                 Enroll

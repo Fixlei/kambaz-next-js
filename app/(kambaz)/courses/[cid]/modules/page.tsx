@@ -10,9 +10,7 @@ import * as client from "../../client";
 export default function Modules() {
   const { cid } = useParams<{ cid: string }>();
   const modules = useModulesStore((state) => state.modules);
-
   const setModules = useModulesStore((state) => state.setModules);
-
   useEffect(() => {
     const load = async () => {
       try {
