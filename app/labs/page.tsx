@@ -34,6 +34,11 @@ export default function Labs() {
           </Link>
         </li>
         <li>
+          <Link href="/labs/lab6" id="wd-lab6-link">
+            Lab 6: MongoDB and Mongoose
+          </Link>
+        </li>
+        <li>
           <Link href="/" id="wd-kambaz-link">
             Kambaz
           </Link>
@@ -56,11 +61,11 @@ export default function Labs() {
         target="_blank"
         rel="noreferrer"
       >
-        Node server respository
+        Node server repository
       </a>
       <br />
       <a
-        href="https://lmsys-webdev-server.onrender.com"
+        href="https://webdev-server-mongodb.onrender.com"
         id="wd-render"
         target="_blank"
         rel="noreferrer"

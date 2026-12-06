@@ -10,7 +10,7 @@ import * as client from "../../../client";
 export default function AssignmentEditor() {
   const { cid, aid } = useParams<{ cid: string; aid: string }>();
   const router = useRouter();
-  const isNew = aid ==="new";
+  const isNew = aid === "new";
   const assignments = useAssignmentsStore((state) => state.assignments);
   const addAssignment = useAssignmentsStore((state) => state.addAssignment);
   const updateAssignment = useAssignmentsStore(
@@ -36,12 +36,12 @@ export default function AssignmentEditor() {
       const created = await client.createAssignmentForCourse(cid, assignment);
       addAssignment(created);
     } else {
-      const saved = await client.updateAssignment(assignment);
-      updateAssignment(saved);
+      await client.updateAssignment(assignment);
+      updateAssignment(assignment);
     }
     router.push(`/courses/${cid}/assignments`);
   };
-  
+
   const cancel = () => router.push(`/courses/${cid}/assignments`);
 
   return (
@@ -127,7 +127,7 @@ export default function AssignmentEditor() {
             <td>
               <input
                 type="date"
-                id="wd-availabel-until"
+                id="wd-available-until"
                 value={assignment.until ?? ""}
                 onChange={(e) =>
                   setAssignment({ ...assignment, until: e.target.value })
